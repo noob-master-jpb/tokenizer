@@ -1,5 +1,5 @@
-
-def read_txt(file_path):
-    with open(file_path, 'r') as file:
-        content = file.read()
-    return content
+# map = {}
+# symbols = ["-", ".", ",", "!", "?", ":", ";", "'", '"', "(", ")", "[", "]", "{", "}"]
+file = open("train.txt", "r")
+file.readlines()
+# line = file.readline().lower()
