@@ -42,4 +42,4 @@ function filter_by_count(input_path::String, output_path::String, min_count::Int
 end
 
 
-filter_by_count("vocab_filtered.json", "vocab_final.json")
+filter_by_count("words_filtered.json", "words.json", 5)

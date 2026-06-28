@@ -17,6 +17,8 @@ function build_vocab(pairs_path::String, output_path::String)
     add!("<space>")
     add!("<pad>")
     add!("<unk>")
+    add!("<sos>")
+    add!("<eos>")
 
     # ── 2. Digits 0–9  (plain, then space-prefixed) ───────────────────────────
     for c in '0':'9'

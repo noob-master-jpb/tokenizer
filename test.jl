@@ -2,7 +2,7 @@ using Base.Threads
 using JSON3
 
 
-function filter_pairs(input_path::String, output_path::String, max_len::Int = 6)
+function filter_pairs(input_path::String, output_path::String, max_len::Int = 7)
     println("Loading pairs from ", input_path)
     data    = JSON3.read(read(input_path, String))
     entries = collect(data)
@@ -15,7 +15,7 @@ function filter_pairs(input_path::String, output_path::String, max_len::Int = 6)
     @threads for i in eachindex(entries)
         key = string(entries[i][1])
         val = Int(entries[i][2])
-        if length(key) <= max_len && val >= 9_000
+        if length(key) <= max_len && val >= 500
             local_results[Threads.threadid()][key] = val
         end
     end

@@ -13,7 +13,7 @@ function count_pairs(input_path::String, output_path::String)
     local_results = [Dict{String, Int}() for _ in 1:n_slots]
 
     @threads for i in eachindex(entries)
-        word      = lstrip(string(entries[i][1]))   # strip leading space
+        word      = string(entries[i][1])
         freq      = Int(entries[i][2])
         n         = length(word)                    # safe: all words are ASCII
         local_map = local_results[Threads.threadid()]

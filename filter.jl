@@ -5,8 +5,8 @@ using JSON3
 # Returns true only if every character is an ASCII letter or a leading space.
 # (Tokens after the first get a prepended space in process_line, so we allow it.)
 function is_english(word::String)::Bool
-    for c in word
-        if !(isascii(c) && (isletter(c) || c == ' '))
+    for (i, c) in enumerate(word)
+        if !(isascii(c) && (isletter(c) || (i == 1 && c == ' ')))
             return false
         end
     end
@@ -27,7 +27,7 @@ function filter_vocab(input_path::String, output_path::String)
     @threads for i in eachindex(pairs)
         key = string(pairs[i][1])
         val = Int(pairs[i][2])
-        if is_english(key) && length(key) <= 9
+        if is_english(key) && length(lstrip(key)) <= 9
             local_results[Threads.threadid()][key] = val
         end
     end
@@ -49,4 +49,4 @@ function filter_vocab(input_path::String, output_path::String)
 end
 
 
-filter_vocab("vocab.json", "vocab_filtered.json")
+filter_vocab("words_raw.json", "words_filtered.json")
